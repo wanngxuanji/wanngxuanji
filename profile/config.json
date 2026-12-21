@@ -1,0 +1,100 @@
+{
+  "username": "wanngxuanji",
+  "shortName": "WANNG",
+  "role": "Im nothing...",
+  "location": "",
+  "photo": "myLogo.png",
+  "accent": "#7CC4FF",
+  "filmlist": [
+    {
+      "title": "战斗王之飓风战魂",
+      "seasons": "S1-S3"
+    },
+    {
+      "title": "虹猫蓝兔七侠传",
+      "seasons": "S1-S4"
+    },
+    {
+      "title": "カードファイト!! ヴァンガード",
+      "seasons": "S1-S4"
+    },
+    {
+      "title": "火力少年王",
+      "seasons": "S1-S7"
+    }
+  ],
+  "stack": [
+    "Python",
+    "JavaScript",
+    "Node.js",
+    "HTML5",
+    "CSS",
+    "Qt",
+    "ONNX",
+    "FFmpeg",
+    "PowerShell",
+    "Bash",
+    "Git",
+    "GitHub Actions",
+    "Linux",
+    "Android",
+    "Google Chrome",
+    "SQLite"
+  ],
+  "projects": [
+    {
+      "name": "Muzhen",
+      "url": "https://github.com/wanngxuanji/Muzhen",
+      "description": "Frame-accurate CJK hardsub extractor for Windows using PySide6 & DirectML.",
+      "language": "Python",
+      "tags": []
+    },
+    {
+      "name": "Chocochip",
+      "url": "https://github.com/wanngxuanji/Chocochip",
+      "description": "Minimal Termux CLI utility for rooted Android session cookie injection.",
+      "language": "Python",
+      "tags": []
+    },
+    {
+      "name": "Discord-Auto-Quest",
+      "url": "https://github.com/wanngxuanji/Discord-Auto-Quest",
+      "description": "Manifest V3 browser extension automating Discord Quests directly on web.",
+      "language": "JavaScript",
+      "tags": []
+    },
+    {
+      "name": "wanngxuanji",
+      "url": "https://github.com/wanngxuanji/wanngxuanji",
+      "description": "Automated GitHub profile README rendered as animated square-grid SVG cards.",
+      "language": "JavaScript",
+      "tags": []
+    }
+  ],
+  "links": [
+    {
+      "name": "GitHub",
+      "icon": "GitHub",
+      "url": "https://github.com/wanngxuanji",
+      "handle": "@wanngxuanji"
+    },
+    {
+      "name": "Discord",
+      "icon": "Discord",
+      "url": "https://discordapp.com/users/853356342605381653",
+      "handle": "wanng"
+    },
+    {
+      "name": "Steam",
+      "icon": "Steam",
+      "url": "https://steamcommunity.com/id/wanngxuanji/",
+      "handle": "wanngxuanji"
+    },
+    {
+      "name": "Email",
+      "icon": "Email",
+      "url": "mailto:wanngxuanji@users.noreply.github.com",
+      "handle": "email"
+    }
+  ]
+}
