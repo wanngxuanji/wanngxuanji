@@ -55,6 +55,7 @@ test('normalizeGraphQLUser produces non-sample structured output', () => {
     followers: { totalCount: 5 },
     contributionsCollection: {
       totalCommitContributions: 42,
+      restrictedContributionsCount: 150,
       totalPullRequestContributions: 3,
       totalIssueContributions: 7,
       contributionCalendar: {
@@ -81,7 +82,7 @@ test('normalizeGraphQLUser produces non-sample structured output', () => {
   };
   const out = normalizeGraphQLUser(mockUser, 'wanngxuanji');
   assert.equal(out.isSample, false);
-  assert.equal(out.stats.commits, 42);
+  assert.equal(out.stats.commits, 192);
   assert.equal(out.stats.stars, 2);
   assert.equal(out.stats.repos, 4);
   assert.equal(out.streaks.longest.count, 2);
@@ -97,9 +98,10 @@ test('getSampleData returns 53 weeks and isSample=true', () => {
   assert.ok(sample.streaks.longest.count >= 7);
 });
 
-test('fetch.mjs prints a message and exits 0 when GITHUB_TOKEN is missing', () => {
+test('fetch.mjs prints a message and exits 0 when neither PROFILE_TOKEN nor GITHUB_TOKEN is set', () => {
   const env = { ...process.env };
   delete env.GITHUB_TOKEN;
+  delete env.PROFILE_TOKEN;
   const out = execFileSync(process.execPath, ['profile/fetch.mjs'], { env, encoding: 'utf8' });
-  assert.match(out, /GITHUB_TOKEN/i);
+  assert.match(out, /GITHUB_TOKEN|PROFILE_TOKEN/i);
 });

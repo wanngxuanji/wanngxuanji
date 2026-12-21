@@ -16,6 +16,7 @@ const GRAPHQL_QUERY = `
       }
       contributionsCollection {
         totalCommitContributions
+        restrictedContributionsCount
         totalPullRequestContributions
         totalIssueContributions
         contributionCalendar {
@@ -32,13 +33,11 @@ const GRAPHQL_QUERY = `
       repositories(
         ownerAffiliations: OWNER
         isFork: false
-        privacy: PUBLIC
         first: 100
         orderBy: { field: UPDATED_AT, direction: DESC }
       ) {
         totalCount
         nodes {
-          name
           stargazerCount
           languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
             edges {
@@ -56,9 +55,13 @@ const GRAPHQL_QUERY = `
 `;
 
 async function main() {
-  const token = process.env.GITHUB_TOKEN?.trim();
+  const profileToken = process.env.PROFILE_TOKEN?.trim();
+  const githubToken = process.env.GITHUB_TOKEN?.trim();
+  const token = profileToken || githubToken;
   if (!token) {
-    console.log('GITHUB_TOKEN is not set; skipping GitHub API fetch (renderer will use existing or sample data).');
+    console.log(
+      'Neither PROFILE_TOKEN nor GITHUB_TOKEN is set; skipping GitHub API fetch (renderer will use existing or sample data).'
+    );
     return;
   }
 
@@ -97,7 +100,10 @@ async function main() {
   const normalized = normalizeGraphQLUser(payload.data.user, username);
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(normalized, null, 2)}\n`, 'utf8');
-  console.log(`Fetched public GitHub profile data for "${username}" -> ${path.relative(process.cwd(), OUTPUT_PATH)}`);
+  const scopeNote = profileToken ? 'PROFILE_TOKEN (public + private)' : 'GITHUB_TOKEN (public)';
+  console.log(
+    `Fetched GitHub profile data for "${username}" via ${scopeNote} -> ${path.relative(process.cwd(), OUTPUT_PATH)}`
+  );
 }
 
 main().catch((error) => {

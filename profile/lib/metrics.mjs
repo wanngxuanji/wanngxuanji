@@ -135,7 +135,8 @@ export function normalizeGraphQLUser(user, username) {
     fetchedAt: new Date().toISOString(),
     username,
     stats: {
-      commits: Number(cc.totalCommitContributions ?? 0),
+      commits:
+        Number(cc.totalCommitContributions ?? 0) + Number(cc.restrictedContributionsCount ?? 0),
       prs: Number(cc.totalPullRequestContributions ?? 0),
       issues: Number(cc.totalIssueContributions ?? 0),
       stars: totalStars,
