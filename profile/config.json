@@ -50,24 +50,24 @@
       "tags": []
     },
     {
-      "name": "Chocochip",
-      "url": "https://github.com/wanngxuanji/Chocochip",
-      "description": "Minimal Termux CLI utility for rooted Android session cookie injection.",
-      "language": "Python",
+      "name": "Pulse",
+      "url": "https://github.com/wanngxuanji/Pulse",
+      "description": "Local AI MCP servers & CEP panels for Premiere Pro and After Effects.",
+      "language": "TypeScript",
       "tags": []
     },
     {
-      "name": "Discord-Auto-Quest",
-      "url": "https://github.com/wanngxuanji/Discord-Auto-Quest",
+      "name": "Questpilot",
+      "url": "https://github.com/wanngxuanji/Questpilot",
       "description": "Manifest V3 browser extension automating Discord Quests directly on web.",
       "language": "JavaScript",
       "tags": []
     },
     {
-      "name": "wanngxuanji",
-      "url": "https://github.com/wanngxuanji/wanngxuanji",
-      "description": "Automated GitHub profile README rendered as animated square-grid SVG cards.",
-      "language": "JavaScript",
+      "name": "Chocochip",
+      "url": "https://github.com/wanngxuanji/Chocochip",
+      "description": "Minimal Termux CLI for rooted Android to inject Roblox session cookies.",
+      "language": "Python",
       "tags": []
     }
   ],
